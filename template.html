@@ -39,7 +39,7 @@ body{
 
 /* header */
 .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px;}
-.topbar img{height:34px;}
+.topbar img{height:34px; cursor:pointer;}
 .topbar .tag{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--blach-dark-grey); font-weight:500;}
 
 /* card */
@@ -159,7 +159,7 @@ p{line-height:1.6; color:#2a323a;}
 <body>
 <div class="app">
   <header class="topbar">
-    <img src="data:image/png;base64,%%LOGO%%" alt="Blach Construction" />
+    <img src="data:image/png;base64,%%LOGO%%" alt="Blach Construction — back to start" title="Back to start" onclick="go('intro')" />
     <span class="tag">AI Safeguards</span>
   </header>
 
