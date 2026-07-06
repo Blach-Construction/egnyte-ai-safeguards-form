@@ -280,16 +280,16 @@ var C = {
 };
 
 var CATEGORIES = {
-  accounting:  [C.banking, C.tax, C.company_financials, C.surety_insurance, OTHER],
+  accounting:  [C.banking, C.tax, C.comp_payroll, C.company_financials, C.surety_insurance, OTHER],
   bdm:         [C.confidential_business, C.owner_confidential, C.proprietary_ip, OTHER],
   field_ops:   [C.security_drawings, C.site_security, C.owner_confidential, C.regulated_data, OTHER],
   hr:          [C.pii, C.health_medical, C.work_authorization, C.employee_relations, C.comp_payroll, OTHER],
   operations:  [C.owner_confidential, C.sub_pricing, C.litigation_claims, C.confidential_business, OTHER],
   precon:      [C.bid_estimate, C.sub_pricing, C.owner_confidential, C.proprietary_ip, OTHER],
-  qaqc:        [C.owner_confidential, C.regulated_data, C.litigation_claims, OTHER],
+  qaqc:        [C.security_drawings, C.owner_confidential, C.regulated_data, C.litigation_claims, OTHER],
   safety:      [C.health_medical, C.litigation_claims, C.regulated_data, OTHER],
-  technology:  [C.credentials, C.confidential_business, OTHER],
-  vdc:         [C.proprietary_ip, C.security_drawings, C.owner_confidential, OTHER]
+  technology:  [C.credentials, C.regulated_data, C.confidential_business, OTHER],
+  vdc:         [C.proprietary_ip, C.security_drawings, C.site_security, C.owner_confidential, OTHER]
 };
 
 var emailReady = EMAILJS_PUBLIC_KEY.indexOf("YOUR_") !== 0 && EMAILJS_SERVICE_ID.indexOf("YOUR_") !== 0 && EMAILJS_TEMPLATE_ID.indexOf("YOUR_") !== 0;
