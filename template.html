@@ -453,8 +453,10 @@ function renderForm(){
     var div = document.createElement('div');
     div.className='cat';
     var val = fields[cat.key] || '';
+    // Show a badge only for Highest priority and Optional; Recommended has no tag (but still sorts in the middle).
+    var badge = cat.tier === 'Recommended' ? '' : '<span class="cat-tier '+tierClass(cat.tier)+'">'+cat.tier+'</span>';
     div.innerHTML =
-      '<div class="cat-head"><h3>'+cat.title+'</h3><span class="cat-tier '+tierClass(cat.tier)+'">'+cat.tier+'</span></div>'+
+      '<div class="cat-head"><h3>'+cat.title+'</h3>'+badge+'</div>'+
       '<div class="cat-examples">'+cat.examples+'</div>'+
       '<textarea class="path-input" data-key="'+cat.key+'" placeholder="Shared/HR/Personnel&#10;Shared/Finance/Wire Instructions" oninput="onInput()">'+esc(val)+'</textarea>'+
       '<div class="cat-count" data-count="'+cat.key+'"></div>';
