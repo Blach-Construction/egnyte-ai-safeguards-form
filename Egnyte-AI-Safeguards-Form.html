@@ -97,6 +97,10 @@ p{line-height:1.6; color:#2a323a;}
 .path-input{min-height:76px; line-height:1.5; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px;}
 .cat{border:1px solid rgba(0,118,187,.1); border-radius:16px; padding:18px 20px; margin-top:16px; background:linear-gradient(180deg,#fff,#fafcfe);}
 .cat-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px;}
+.cat-title{display:inline-flex; align-items:center; gap:8px; min-width:0;}
+.cat-check{display:none; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:var(--blach-green); color:#fff; font-size:11px; font-weight:700; line-height:1; flex:none;}
+.cat-check.on{display:inline-flex; animation:checkpop .25s ease;}
+@keyframes checkpop{0%{transform:scale(0);}70%{transform:scale(1.2);}100%{transform:scale(1);}}
 .cat-tier{font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; padding:3px 9px; border-radius:999px;}
 .cat-tier.t1{color:var(--blach-red); background:rgba(193,2,48,.1);}
 .cat-tier.t2{color:var(--blach-dark-blue); background:rgba(0,72,122,.1);}
@@ -456,7 +460,7 @@ function renderForm(){
     // Show a badge only for Highest priority and Optional; Recommended has no tag (but still sorts in the middle).
     var badge = cat.tier === 'Recommended' ? '' : '<span class="cat-tier '+tierClass(cat.tier)+'">'+cat.tier+'</span>';
     div.innerHTML =
-      '<div class="cat-head"><h3>'+cat.title+'</h3>'+badge+'</div>'+
+      '<div class="cat-head"><div class="cat-title"><h3>'+cat.title+'</h3><span class="cat-check" data-check="'+cat.key+'">✓</span></div>'+badge+'</div>'+
       '<div class="cat-examples">'+cat.examples+'</div>'+
       '<textarea class="path-input" data-key="'+cat.key+'" placeholder="Shared/HR/Personnel&#10;Shared/Finance/Wire Instructions" oninput="onInput()">'+esc(val)+'</textarea>'+
       '<div class="cat-count" data-count="'+cat.key+'"></div>';
@@ -475,8 +479,11 @@ function updateCounts(){
   var total = 0;
   document.querySelectorAll('#cats textarea').forEach(function(t){
     var n = countFolders(t.value); total += n;
-    var c = document.querySelector('[data-count="'+t.getAttribute('data-key')+'"]');
+    var key = t.getAttribute('data-key');
+    var c = document.querySelector('[data-count="'+key+'"]');
     if(c) c.textContent = n>0 ? (n+' folder'+(n===1?'':'s')+' added') : '';
+    var chk = document.querySelector('[data-check="'+key+'"]');
+    if(chk) chk.classList.toggle('on', n>0);
   });
   var btn = document.getElementById('submitBtn');
   btn.disabled = total===0;
