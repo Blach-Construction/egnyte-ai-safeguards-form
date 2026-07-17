@@ -266,6 +266,7 @@ var DEPARTMENTS = [
   {id:'operations', name:'Operations',                       tagline:'Project management & delivery'},
   {id:'precon',     name:'Preconstruction',                  tagline:'Bids, estimates & pricing'},
   {id:'qaqc',       name:'QA/QC',                            tagline:'Quality assurance & control'},
+  {id:'risk',       name:'Risk',                             tagline:'Legal, contracts & claims'},
   {id:'safety',     name:'Safety',                           tagline:'Health, safety & incidents'},
   {id:'technology', name:'Technology',                       tagline:'IT systems & credentials'},
   {id:'vdc',        name:'VD&C',                             tagline:'Virtual design & BIM'},
@@ -304,6 +305,7 @@ var CATEGORIES = {
   operations:  [C.owner_confidential, C.sub_pricing, C.litigation_claims, C.confidential_business, OTHER],
   precon:      [C.bid_estimate, C.sub_pricing, C.owner_confidential, C.proprietary_ip, OTHER],
   qaqc:        [C.security_drawings, C.owner_confidential, C.regulated_data, C.litigation_claims, OTHER],
+  risk:        [C.litigation_claims, C.surety_insurance, C.owner_confidential, C.confidential_business, OTHER],
   safety:      [C.health_medical, C.litigation_claims, C.regulated_data, OTHER],
   technology:  [C.credentials, C.regulated_data, C.confidential_business, OTHER],
   vdc:         [C.proprietary_ip, C.security_drawings, C.site_security, C.owner_confidential, OTHER]
